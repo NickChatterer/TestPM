@@ -1,0 +1,133 @@
+:root {
+  color-scheme: dark;
+  --background: #090d15;
+  --card: #131b29;
+  --surface: #101621;
+  --border: #263449;
+  --control: #667c99;
+  --accent: #528bff;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --selected: #172c4b;
+  --green: #34d399;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  font: 100%/1.55 system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: radial-gradient(ellipse 560px 320px at 50% 0, #142241, transparent), var(--background);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+p, h1, h2, h3, dl, dd, ul { margin: 0; }
+h1, h2, h3, legend { line-height: 1.26; }
+h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+h2, legend { font-size: 1.25rem; }
+h3 { font-size: 1.0625rem; }
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 16px max(16px, calc((100% - 840px) / 2));
+  font-weight: 650;
+  font-size: .875rem;
+}
+.shell { max-width: 904px; margin: auto; padding: 24px clamp(16px, 4vw, 32px) 48px; }
+main, .stack { display: grid; gap: 16px; min-width: 0; }
+.compact { gap: 8px; }
+.start { width: 100%; max-width: 720px; margin: auto; }
+.card, .surface, .alert { border: 1px solid var(--border); border-radius: 12px; padding: clamp(16px, 3vw, 24px); }
+.card { background: var(--card); }
+.surface { background: var(--surface); padding: 16px; }
+.alert { background: #322714; border-color: #b88924; color: #ffe1a2; margin-bottom: 16px; }
+.metrics, .plain { list-style: none; padding: 0; }
+.metrics { display: flex; gap: 8px; flex-wrap: wrap; }
+.metrics li { border: 1px solid var(--border); border-radius: 8px; padding: 4px 12px; background: var(--surface); }
+.rules { padding-inline-start: 24px; }
+.rules li + li { margin-top: 8px; }
+.scale div { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px 16px; padding: 8px 0; border-top: 1px solid var(--border); }
+.scale dt, .muted, .meta { color: var(--muted); }
+.small, .meta { font-size: .875rem; }
+.meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+button {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  width: fit-content;
+  font: inherit;
+  font-weight: 650;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--control);
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+button:enabled:hover { background: var(--selected); }
+button.primary { color: var(--background); border-color: var(--accent); background: var(--accent); }
+button.primary:hover { background: #80aaff; }
+button:disabled { opacity: .52; cursor: default; }
+button[aria-pressed="true"], button[aria-current="page"] { background: var(--selected); border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.split { justify-content: space-between; }
+fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 650; max-width: 100%; }
+fieldset p { margin: 8px 0 12px; }
+.option, .review-option { border: 1px solid var(--control); background: var(--surface); border-radius: 8px; padding: 8px 12px; }
+.option { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.option + .option { margin-top: 8px; }
+.option:has(:checked) { background: var(--selected); border-color: var(--accent); }
+.option input { margin: 0; width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--accent); }
+.review-option { display: grid; gap: 4px; }
+.review-option small { color: var(--muted); }
+.hit { background: #102a25; }
+.hit, .missed { border-color: var(--green); }
+.hit small, .missed small, .high { color: var(--green); }
+.mistake { background: #321e28; border-color: var(--red); }
+.mistake small, .low { color: var(--red); }
+.middle { color: var(--yellow); }
+progress { appearance: none; display: block; width: 100%; height: 8px; border: 0; border-radius: 8px; background: #2b3b53; color: var(--fill, var(--accent)); accent-color: var(--fill, var(--accent)); }
+progress.low { --fill: var(--red); }
+progress.middle { --fill: var(--yellow); }
+progress.high { --fill: var(--green); }
+progress::-webkit-progress-bar { background: #2b3b53; border-radius: 8px; }
+progress::-webkit-progress-value { background: var(--fill, var(--accent)); border-radius: 8px; }
+progress::-moz-progress-bar { background: var(--fill, var(--accent)); border-radius: 8px; }
+.overview { text-align: center; justify-items: center; }
+@property --fill-percent { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.ring {
+  --fill-percent: var(--target);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  width: min(184px, 100%);
+  aspect-ratio: 1;
+  padding: 16px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--fill-percent), #2b3b53 0);
+}
+.ring::before { position: absolute; inset: 8px; z-index: -1; background: var(--card); border-radius: inherit; content: ''; }
+.ring strong { font-size: 1.75rem; }
+.ring span { font-size: .875rem; }
+.ring.animate { animation: fill .8s ease-out both; }
+@keyframes fill { from { --fill-percent: 0%; } to { --fill-percent: var(--target); } }
+.overview:has(.animate) > :not(.ring) { animation: appear .8s ease-out both; }
+@keyframes appear { from { opacity: .4; } to { opacity: 1; } }
+.counters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.counters dd { font-size: 1.5rem; font-weight: 700; }
+dialog { width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 20px; border: 1px solid var(--control); border-radius: 12px; background: var(--card); color: var(--text); }
+dialog::backdrop { background: rgb(4 7 13 / 80%); }
+#dialog-body { display: grid; gap: 8px; margin: 16px 0; }
+#dialog-actions { justify-content: flex-end; }
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (max-width: 520px) {
+  .counters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scale div { grid-template-columns: 1fr; gap: 4px; }
+  .split button, #dialog-actions button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring.animate, .overview:has(.animate) > :not(.ring) { animation: none; }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Итоговое тестирование по проектному управлению</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">Итоговое тестирование по проектному управлению</header>
+  <div class="shell">
+    <aside id="notice" aria-label="Состояние сохранения"></aside>
+    <main id="screen"><p role="status">Загружаем вопросы…</p></main>
+  </div>
+  <dialog aria-labelledby="dialog-title" aria-describedby="dialog-body">
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-body"></div>
+    <div class="actions" id="dialog-actions"></div>
+  </dialog>
+  <template id="welcome">
+    <article class="card start stack">
+      <h1 tabindex="-1">Итоговое тестирование по проектному управлению</h1>
+      <p class="muted">Проверь свои знания и определи, какие темы стоит закрепить</p>
+      <ul class="metrics"><li>50 вопросов</li><li>100 баллов</li><li>Без ограничения по времени</li></ul>
+      <section class="surface stack">
+        <h2>Перед началом</h2>
+        <p>В эпоху искусственного интеллекта и свободного доступа к информации найти ответ практически на любой вопрос не составляет труда. Однако цель этого тестирования — не просто получить высокий балл, а объективно оценить собственные знания.</p>
+        <p>Рекомендуем пройти тест самостоятельно, без использования ИИ, поисковых систем и учебных материалов. Только так ты сможешь понять, какие темы действительно усвоил, а какие требуют дополнительного внимания. Если проходить тест с подсказками, результат не отразит твой реальный уровень знаний.</p>
+        <p>Этот результат в первую очередь важен для тебя самого.</p>
+      </section>
+      <section class="stack">
+        <h2>Правила</h2>
+        <ul class="rules">
+          <li>Выбирай один или несколько вариантов в зависимости от вопроса. Каждый вопрос даёт до 2 баллов.</li>
+          <li>В вопросах с несколькими ответами возможен частичный балл с учётом ошибочных вариантов. Если правильных вариантов два, выбор одного правильного без ошибочных даёт 1 балл, а выбор одного правильного и одного ошибочного — 0.</li>
+          <li>Пропуск даёт 0 баллов. Ответы можно менять до завершения.</li>
+        </ul>
+      </section>
+      <section class="stack">
+        <h2>Шкала итоговой оценки</h2>
+        <dl class="scale">
+          <div><dt>Менее 50%</dt><dd>Стоит закрепить пройденный материал</dd></div>
+          <div><dt>От 50 до менее 75%</dt><dd>Хороший результат</dd></div>
+          <div><dt>От 75 до менее 90%</dt><dd>Отлично справился</dd></div>
+          <div><dt>От 90 до 100%</dt><dd>Гений проектного управления</dd></div>
+        </dl>
+      </section>
+      <div class="stack" id="start-actions"></div>
+    </article>
+  </template>
+</body>
+</html>
